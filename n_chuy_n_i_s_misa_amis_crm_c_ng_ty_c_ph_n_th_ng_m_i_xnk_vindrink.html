@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề án Chuyển đổi số MISA AMIS CRM — Công ty Cổ phần Thương mại XNK Vindrink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Vindrink Brand Palette: Royal Blue + Warm Amber Gold */
+      --vd-blue-950: #05163B;
+      --vd-blue-900: #08235E;
+      --vd-blue-800: #0B358C;
+      --vd-blue-600: #0D56DF;
+      --vd-blue-500: #1D72F3;
+      --vd-blue-100: #E6F0FF;
+      --vd-blue-50: #F5F9FF;
+
+      --vd-gold-600: #D97706;
+      --vd-gold-500: #F59E0B;
+      --vd-gold-400: #FBBF24;
+      --vd-gold-100: #FEF3C7;
+
+      --emerald-600: #059669;
+      --emerald-500: #10B981;
+      --emerald-100: #D1FAE5;
+
+      --rose-600: #DC2626;
+      --rose-500: #EF4444;
+      --rose-100: #FEE2E2;
+
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --border-light: #E2E8F0;
+      --border-dark: rgba(255, 255, 255, 0.14);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 10px 30px -10px rgba(8, 35, 94, 0.10);
+      --shadow-hover: 0 18px 40px -12px rgba(13, 86, 223, 0.18);
+
+      --font-head: 'Lexend', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink-900);
+      background: var(--vd-blue-950);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .num, .badge, .pill {
+      font-family: var(--font-head);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 22, 59, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .topbar.is-light {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+      color: var(--ink-900);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--vd-gold-500), #F97316);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sep {
+      opacity: 0.45;
+      font-weight: 400;
+    }
+
+    .chaps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chaps::-webkit-scrollbar { display: none; }
+
+    .chaps a {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      opacity: 0.78;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .chaps a:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .topbar.is-light .chaps a:hover {
+      background: rgba(13, 86, 223, 0.08);
+    }
+
+    .chaps a.active {
+      opacity: 1;
+      background: var(--vd-gold-500);
+      color: #081533;
+      font-weight: 700;
+    }
+    .topbar.is-light .chaps a.active {
+      background: var(--vd-blue-600);
+      color: #FFFFFF;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .topbar.is-light .icon-btn {
+      border-color: rgba(15, 23, 42, 0.14);
+      background: rgba(15, 23, 42, 0.04);
+    }
+    .topbar.is-light .icon-btn:hover {
+      background: rgba(13, 86, 223, 0.1);
+      border-color: var(--vd-blue-600);
+      color: var(--vd-blue-600);
+    }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--vd-gold-400), var(--vd-blue-500));
+      transition: width 0.2s ease-out;
+    }
+
+    /* ================= RIGHT DOTS ================= */
+    .dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 8px;
+      border-radius: 999px;
+      background: rgba(5, 22, 59, 0.45);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .dots.is-light {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .dots-count {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.04em;
+    }
+    .dots.is-light .dots-count {
+      color: var(--vd-blue-800);
+    }
+
+    .dot-btn {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .dots.is-light .dot-btn {
+      background: rgba(15, 23, 42, 0.22);
+    }
+
+    .dot-btn.active {
+      background: var(--vd-gold-500);
+      transform: scale(1.35);
+      animation: dotPulse 2s infinite;
+    }
+    .dots.is-light .dot-btn.active {
+      background: var(--vd-blue-600);
+    }
+
+    .dot-btn::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--vd-blue-950);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .dot-btn:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+
+    /* ================= BOTTOM PAGER ================= */
+    .pager {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 22, 59, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(5, 22, 59, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .pager.is-light {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: var(--ink-900);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .pager button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .pager button:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pager.is-light button:hover:not(:disabled) {
+      background: rgba(13, 86, 223, 0.1);
+      color: var(--vd-blue-600);
+    }
+    .pager button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .pager-info {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0 8px;
+      opacity: 0.9;
+    }
+
+    /* ================= BOARDS / SECTIONS ================= */
+    .board {
+      position: relative;
+      min-height: 100svh;
+      padding: 96px 28px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .board[data-theme="dark"] {
+      background:
+        radial-gradient(900px 520px at 12% 10%, rgba(29, 114, 243, 0.32), transparent 65%),
+        radial-gradient(760px 460px at 88% 85%, rgba(245, 158, 11, 0.18), transparent 65%),
+        linear-gradient(160deg, #05163B 0%, #092561 52%, #061A47 100%);
+      color: #F8FAFC;
+    }
+
+    .board[data-theme="light"] {
+      background:
+        radial-gradient(900px 500px at 95% 0%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(900px 500px at 0% 100%, rgba(13, 86, 223, 0.07), transparent 60%),
+        #F5F9FF;
+      color: var(--ink-900);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= SCROLL REVEAL ================= */
+    .rv {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--k, 0) * 90ms);
+    }
+
+    .board.in .rv {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ================= COVER BEAM ================= */
+    .beam {
+      position: absolute;
+      inset: -20% -10%;
+      background:
+        conic-gradient(from 210deg at 50% 45%, rgba(29, 114, 243, 0.14), rgba(245, 158, 11, 0.12), rgba(29, 114, 243, 0.04), rgba(29, 114, 243, 0.14));
+      filter: blur(60px);
+      pointer-events: none;
+      animation: beamSpin 26s linear infinite;
+      animation-play-state: paused;
+    }
+    .board.in .beam {
+      animation-play-state: running;
+    }
+    @keyframes beamSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= TYPOGRAPHY & BADGES ================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .board[data-theme="dark"] .eyebrow {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--vd-gold-400);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+
+    .board[data-theme="light"] .eyebrow {
+      background: var(--vd-blue-100);
+      color: var(--vd-blue-800);
+      border: 1px solid rgba(13, 86, 223, 0.16);
+    }
+
+    .sec-title {
+      font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-sub {
+      font-size: 1.02rem;
+      max-width: 780px;
+      margin: 0 0 28px;
+      opacity: 0.85;
+    }
+
+    .g {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDE68A 48%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .g-blue {
+      background: linear-gradient(135deg, var(--vd-blue-800), var(--vd-blue-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .inline-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .board[data-theme="dark"] .inline-link { color: #93C5FD; }
+    .board[data-theme="light"] .inline-link { color: var(--vd-blue-600); }
+
+    /* ================= COVER LAYOUT ================= */
+    .cover-logos {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--vd-blue-900);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-box img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--vd-blue-800);
+    }
+    .logo-fallback span { color: var(--vd-gold-500); }
+
+    .logo-x {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--vd-gold-400);
+    }
+
+    .misa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    .cover-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .cover-lead {
+      font-size: 1.1rem;
+      max-width: 760px;
+      color: rgba(248, 250, 252, 0.88);
+      margin: 0 0 28px;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--vd-gold-400);
+      font-family: var(--font-head);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--vd-gold-500), #F97316);
+      color: #081533;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ================= GRID & CARDS ================= */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .card {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .board[data-theme="light"] .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    .board[data-theme="light"] .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(13, 86, 223, 0.28);
+    }
+
+    .board[data-theme="dark"] .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-dark);
+      backdrop-filter: blur(10px);
+    }
+
+    .board[data-theme="dark"] .card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(251, 191, 36, 0.36);
+      transform: translateY(-3px);
+    }
+
+    .kpi-num {
+      font-family: var(--font-head);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .board[data-theme="light"] .kpi-num { color: var(--vd-blue-600); }
+    .board[data-theme="dark"] .kpi-num { color: var(--vd-gold-400); }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 0.8rem;
+      opacity: 0.78;
+    }
+
+    /* ================= MARQUEE ================= */
+    .marquee-wrap {
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      padding: 14px 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .marquee-wrap::before, .marquee-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-wrap::before { left: 0; background: linear-gradient(90deg, #FFFFFF, transparent); }
+    .marquee-wrap::after { right: 0; background: linear-gradient(270deg, #FFFFFF, transparent); }
+
+    .marquee-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: mq 32s linear infinite;
+      animation-play-state: paused;
+    }
+    .board.in .marquee-track { animation-play-state: running; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes mq {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .mq-item {
+      font-family: var(--font-head);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--vd-blue-900);
+      background: var(--vd-blue-50);
+      border: 1px solid rgba(13, 86, 223, 0.14);
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mq-item span {
+      font-weight: 500;
+      color: var(--ink-500);
+      font-size: 0.76rem;
+      margin-left: 6px;
+    }
+
+    /* ================= BPMN DIAGRAM CONTAINER ================= */
+    .bpmn-box {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin: 18px 0 22px;
+      overflow-x: auto;
+    }
+
+    .board[data-theme="dark"] .bpmn-box {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink-900);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .board[data-theme="light"] .bpmn-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bpmn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bpmn-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--vd-blue-900);
+    }
+
+    .bpmn-tag {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .bpmn-tag.asis { background: var(--rose-100); color: var(--rose-600); }
+    .bpmn-tag.tobe { background: var(--emerald-100); color: var(--emerald-600); }
+
+    .bpmn-svg {
+      width: 100%;
+      min-width: 980px;
+      height: auto;
+      display: block;
+    }
+
+    .bpmn-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #CBD5E1;
+      font-size: 0.78rem;
+      color: var(--ink-700);
+    }
+
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    /* ================= PAIN POINTS & MAPPING ================= */
+    .pain-card {
+      border-left: 4px solid var(--rose-500) !important;
+    }
+    .pain-tag {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--vd-blue-50);
+      color: var(--vd-blue-900);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .dark-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+    }
+    .dark-table-wrap th {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--vd-gold-400);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+    .dark-table-wrap td {
+      color: #F1F5F9;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= UI PREVIEW MOCKUPS + LIGHTBOX ================= */
+    .ui-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .ui-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--vd-blue-500);
+    }
+
+    .ui-mock {
+      background: #F8FAFC;
+      padding: 14px;
+      border-bottom: 1px solid var(--border-light);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ui-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--vd-blue-800);
+    }
+
+    .ui-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .ui-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #CBD5E1;
+    }
+    .ui-dots i:nth-child(1) { background: #F87171; }
+    .ui-dots i:nth-child(2) { background: #FBBF24; }
+    .ui-dots i:nth-child(3) { background: #34D399; }
+
+    .ui-caption {
+      padding: 14px 16px;
+    }
+    .ui-caption h4 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: var(--vd-blue-900);
+    }
+    .ui-caption p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-500);
+    }
+
+    .mini-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .mini-pill.ok { background: var(--emerald-100); color: var(--emerald-600); }
+    .mini-pill.blue { background: var(--vd-blue-100); color: var(--vd-blue-800); }
+    .mini-pill.gold { background: var(--vd-gold-100); color: var(--vd-gold-600); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(5, 22, 59, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-panel {
+      background: #FFFFFF;
+      color: var(--ink-900);
+      border-radius: 22px;
+      max-width: 820px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: #F8FAFC;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close:hover { background: var(--rose-100); color: var(--rose-600); }
+
+    /* ================= TIMELINE 30 DAYS ================= */
+    .tl-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tl-tab {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tl-tab:hover {
+      border-color: var(--vd-blue-500);
+      transform: translateY(-2px);
+    }
+
+    .tl-tab.active {
+      background: linear-gradient(135deg, var(--vd-blue-800), var(--vd-blue-600));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(13, 86, 223, 0.26);
+    }
+
+    .tl-day {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--vd-gold-600);
+      margin-bottom: 4px;
+    }
+    .tl-tab.active .tl-day { color: var(--vd-gold-400); }
+
+    .tl-name {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .tl-detail {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ================= PRICING 4 OPTIONS ================= */
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .plan-card.rec {
+      background: linear-gradient(160deg, rgba(13, 86, 223, 0.42), rgba(245, 158, 11, 0.18));
+      border: 2px solid var(--vd-gold-400);
+      box-shadow: 0 20px 44px rgba(245, 158, 11, 0.18);
+    }
+
+    .rec-badge {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: linear-gradient(135deg, var(--vd-gold-500), #F97316);
+      color: #081533;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-strike {
+      font-size: 0.84rem;
+      text-decoration: line-through;
+      opacity: 0.6;
+      margin-bottom: 2px;
+    }
+
+    .plan-total {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .plan-save {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      margin-bottom: 14px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 150px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--vd-blue-500), var(--vd-gold-400));
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .step-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+    }
+
+    .step-num {
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--vd-gold-400);
+      margin-bottom: 4px;
+    }
+
+    /* ================= LISTS ================= */
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .clean-list li {
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+    .clean-list li:last-child { margin-bottom: 0; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .cover-meta, .grid-4, .grid-5, .tl-tabs, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .topbar { padding: 0 14px; }
+      .chaps { display: none; }
+      .dots { display: none; }
+      .board { padding: 84px 16px 88px; }
+      .grid-2, .cover-meta, .grid-4, .grid-5, .tl-tabs, .steps-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 90px 1fr 120px; font-size: 0.78rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .rv { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ================= PRINT / PDF ================= */
+    @media print {
+      .topbar, .dots, .pager, .lightbox, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      .board {
+        min-height: auto !important;
+        padding: 24px 16px !important;
+        page-break-after: always;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .board[data-theme="dark"] .card,
+      .board[data-theme="dark"] .plan-card,
+      .board[data-theme="dark"] .meta-card,
+      .board[data-theme="dark"] .step-box,
+      .dark-table-wrap {
+        background: #F8FAFC !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .board[data-theme="dark"] .kpi-num,
+      .board[data-theme="dark"] .eyebrow,
+      .board[data-theme="dark"] .plan-total,
+      .board[data-theme="dark"] .meta-val,
+      .dark-table-wrap td, .dark-table-wrap th {
+        color: #0F172A !important;
+      }
+      .g {
+        -webkit-text-fill-color: #0B358C !important;
+        color: #0B358C !important;
+      }
+      .rv { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar" id="topbar">
+    <div class="brand-lockup">
+      <span class="brand-pill">VINDRINK</span>
+      <span class="brand-sep">×</span>
+      <span>MISA AMIS CRM</span>
+    </div>
+    <nav class="chaps" id="chaps" aria-label="Mục lục 6 phần">
+      <a href="#p1">1. MISA AMIS</a>
+      <a href="#p2">2. Hiện trạng</a>
+      <a href="#p3">3. Giải pháp</a>
+      <a href="#p4">4. Lợi ích &amp; AI</a>
+      <a href="#p5">5. Lộ trình 30 ngày</a>
+      <a href="#p6">6. Phương án đầu tư</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnPrint" title="Xuất bản in PDF">In PDF</button>
+      <button class="icon-btn" id="btnFS" title="Toàn màn hình (Phím F)">Toàn màn hình</button>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <!-- ================= RIGHT DOTS ================= -->
+  <aside class="dots" id="dots" aria-label="Điều hướng trang"></aside>
+
+  <!-- ================= BOTTOM PAGER ================= -->
+  <div class="pager" id="pager">
+    <button id="prevBtn" aria-label="Trang trước">← Trước</button>
+    <span class="pager-info" id="pagerInfo">01 / 08</span>
+    <button id="nextBtn" aria-label="Trang sau">Sau →</button>
+    <button id="homeBtn" aria-label="Về trang bìa">Bìa</button>
+  </div>
+
+  <!-- ================= SLIDE 0: COVER ================= -->
+  <section class="board in" id="cover" data-theme="dark" data-title="Trang bìa">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cover-logos rv" style="--k:0">
+        <div class="logo-box">
+          <img
+            src="https://bizweb.dktcdn.net/100/518/288/themes/952756/assets/logo.png?1772506389001"
+            alt="Logo Công ty Cổ phần Thương mại XNK Vindrink"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+          />
+          <span class="logo-fallback"><span>V</span>i<span>D</span> · VINDRINK .,JSC</span>
+        </div>
+        <span class="logo-x">×</span>
+        <div class="misa-badge">MISA AMIS · Nền tảng Quản trị Doanh nghiệp Hợp nhất</div>
+      </div>
+
+      <div class="eyebrow rv" style="--k:1">Đề án Chuyển đổi số Quản trị Bán hàng &amp; Phân phối</div>
+
+      <h1 class="cover-title rv" style="--k:2">
+        Kiến tạo Hệ thống Kinh doanh Tập trung &amp; Liên thông cho <span class="g">VINDRINK</span>
+      </h1>
+
+      <p class="cover-lead rv" style="--k:3">
+        Giải pháp <strong>MISA AMIS CRM</strong> may đo riêng cho mô hình sản xuất, nhập khẩu và phân phối thực phẩm – đồ uống (Funday, Wolfoo, Eastroc, Kam Yuens…) của <strong>Công ty Cổ phần Thương mại XNK Vindrink</strong>: quản trị tức thời đội ngũ hơn 70 NVKD 2 miền Nam – Bắc, tập trung dữ liệu đa kênh và liên thông trực tiếp với <strong>AMIS Kế toán</strong>.
+      </p>
+
+      <div class="cover-meta rv" style="--k:4">
+        <div class="meta-card">
+          <div class="meta-label">Khách hàng</div>
+          <div class="meta-val">CTCP Thương mại XNK Vindrink</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Ban tiếp nhận</div>
+          <div class="meta-val">Giám đốc &amp; Trưởng phòng Kinh doanh</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Phạm vi triển khai</div>
+          <div class="meta-val">AMIS CRM (76 users) ↔ AMIS Kế toán</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Đơn vị tư vấn</div>
+          <div class="meta-val">Nguyễn Quốc Vương · Công ty CP MISA</div>
+        </div>
+      </div>
+
+      <div class="cta-row rv" style="--k:5">
+        <a href="#p2" class="btn-primary">Xem Hiện trạng &amp; Giải pháp ↓</a>
+        <a href="#p6" class="btn-ghost">Xem 4 Phương án đầu tư</a>
+        <span style="font-size:0.84rem; opacity:0.78; margin-left:6px;">Tháng 12/2026 · <em>"Your Success is Our Happiness"</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 1: PHẦN 1 - GIỚI THIỆU MISA & MISA AMIS ================= -->
+  <section class="board" id="p1" data-theme="light" data-title="1. Giới thiệu MISA AMIS">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 1 · Năng lực Đối tác Đồng hành</div>
+      <h2 class="sec-title rv" style="--k:1">32 năm MISA &amp; Nền tảng quản trị hợp nhất <span class="g-blue">MISA AMIS</span></h2>
+      <p class="sec-sub rv" style="--k:2">
+        Từ năm 1994 đến nay, <a class="inline-link" href="https://www.misa.vn/" target="_blank" rel="noopener">Công ty Cổ phần MISA</a> tiên phong xây dựng hệ sinh thái phần mềm quản trị và Agentic AI cho Doanh nghiệp, Hộ kinh doanh và Chính phủ — đồng hành tin cậy cùng Vindrink mở rộng quy mô phân phối 2 miền Nam – Bắc.
+      </p>
+
+      <div class="grid-4 rv" style="--k:3">
+        <div class="card">
+          <div class="kpi-num">32 năm</div>
+          <div class="kpi-label">Hành trình phát triển (1994–2026)</div>
+          <div class="kpi-desc">Tiên phong công nghệ phần mềm quản trị &amp; Agentic AI tại Việt Nam.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">4.500+</div>
+          <div class="kpi-label">Nhân sự &amp; ~1.000 Dev R&amp;D</div>
+          <div class="kpi-desc">5 VP đại diện (HN, TP.HCM, ĐN, BMT, Cần Thơ), 1 Trung tâm Hỗ trợ KH, 1 Viện Đổi mới DN, hiện diện tại 22 quốc gia.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">650.000+</div>
+          <div class="kpi-label">Khách hàng tổ chức tin dùng</div>
+          <div class="kpi-desc">400.000+ DN, 200.000+ HKD, ~50.000 đơn vị HCSN, 15.000+ trường học, ~3.300 xã/phường chuyển đổi số.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">ISO &amp; AI</div>
+          <div class="kpi-label">Bảo mật quốc tế &amp; MISA AVA</div>
+          <div class="kpi-desc">Đạt chuẩn ISO 9001, ISO 27001, ISO 27017, CMMi DEV 2.0 Level 3; tích hợp MISA AVA &amp; OneAI.</div>
+        </div>
+      </div>
+
+      <div class="grid-2 rv" style="--k:4; margin-top:18px;">
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0 0 10px; font-size:1.05rem; color:var(--vd-blue-900);">Hệ sinh thái <a class="inline-link" href="https://amis.misa.vn/" target="_blank" rel="noopener">MISA AMIS</a> hợp nhất 4 mảng cốt lõi</h3>
+          <ul class="clean-list">
+            <li><strong>Tài chính – Kế toán:</strong> AMIS Kế toán (Vindrink đang sử dụng), Hóa đơn điện tử, Chữ ký số, Ngân hàng điện tử.</li>
+            <li><strong>Marketing – Bán hàng:</strong> <a class="inline-link" href="https://amis.misa.vn/phan-mem-crm-amis/" target="_blank" rel="noopener">AMIS CRM</a> (CRM + DMS đi tuyến), aiMarketing, Khuyến mại, Cổng NPP.</li>
+            <li><strong>Quản trị Nguồn nhân lực:</strong> Tuyển dụng, Chấm công, Tiền lương, Thông tin nhân sự, Mục tiêu KPI.</li>
+            <li><strong>Quản lý – Điều hành &amp; Sản xuất – Cung ứng:</strong> Quy trình, Công việc, WeSign, OneAI, Kho hàng, Mua hàng, Sản xuất.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0 0 10px; font-size:1.05rem; color:var(--vd-blue-900);">Giải thưởng &amp; Bảo chứng uy tín hàng đầu</h3>
+          <ul class="clean-list">
+            <li><strong>Thương hiệu Quốc gia Việt Nam</strong> &amp; <strong>Giải vàng Make in Vietnam</strong>.</li>
+            <li><strong>Giải thưởng Sao Khuê</strong> (Top 10 sản phẩm xuất sắc nhất nhiều năm liên tiếp).</li>
+            <li><strong>Sao Vàng Đất Việt</strong> &amp; <strong>Giải thưởng Chuyển đổi số Việt Nam (VDCA)</strong>.</li>
+            <li><strong>ASOCIO Digital AI Awards</strong> — khẳng định năng lực ứng dụng AI trong quản trị doanh nghiệp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="marquee-wrap rv" style="--k:5" aria-label="Khách hàng tiêu biểu ngành phân phối và tiêu dùng">
+        <div class="marquee-track">
+          <div class="mq-item">AFChem <span>Hóa chất Thực phẩm Châu Á</span></div>
+          <div class="mq-item">Future Light Việt Nam <span>Phân phối thiết bị</span></div>
+          <div class="mq-item">EPVINA <span>Thương mại &amp; Quà tặng</span></div>
+          <div class="mq-item">Novatek <span>Kênh phân phối B2B</span></div>
+          <div class="mq-item">Minh Đức Group <span>Tập đoàn Xây dựng</span></div>
+          <div class="mq-item">12.000+ Doanh nghiệp <span>Tin dùng MISA AMIS CRM</span></div>
+          <div class="mq-item">AFChem <span>Hóa chất Thực phẩm Châu Á</span></div>
+          <div class="mq-item">Future Light Việt Nam <span>Phân phối thiết bị</span></div>
+          <div class="mq-item">EPVINA <span>Thương mại &amp; Quà tặng</span></div>
+          <div class="mq-item">Novatek <span>Kênh phân phối B2B</span></div>
+          <div class="mq-item">Minh Đức Group <span>Tập đoàn Xây dựng</span></div>
+          <div class="mq-item">12.000+ Doanh nghiệp <span>Tin dùng MISA AMIS CRM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2: PHẦN 2 - HIỆN TRẠNG & ĐIỂM ĐAU ================= -->
+  <section class="board" id="p2" data-theme="dark" data-title="2. Hiện trạng & Điểm đau">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 2 · Chẩn đoán Vận hành Hiện tại (As-Is)</div>
+      <h2 class="sec-title rv" style="--k:1">Hiện trạng &amp; 3 điểm nghẽn cốt lõi tại <span class="g">Vindrink</span></h2>
+      <p class="sec-sub rv" style="--k:2">
+        Với danh mục sản phẩm phong phú trên <a class="inline-link" href="https://vindrink.com/" target="_blank" rel="noopener">vindrink.com</a> (Kẹo &amp; Bánh gạo Funday, Kẹo dẻo Wolfoo, Đồ uống Eastroc, Snack Kam Yuens, Đồ chơi Blokees…) cùng đội ngũ hơn <strong>70 NVKD phủ 2 miền Nam – Bắc</strong>, việc vận hành rời rạc trên Excel, Zalo và nhập tay vào AMIS Kế toán đang tạo ra độ trễ lớn trong điều hành.
+      </p>
+
+      <!-- BPMN AS-IS SVG -->
+      <div class="bpmn-box rv" style="--k:3">
+        <div class="bpmn-head">
+          <div class="bpmn-title">Sơ đồ Quy trình Vận hành Hiện tại (As-Is) — Chuẩn BPMN Swimlane</div>
+          <span class="bpmn-tag asis">3 Nút thắt thủ công &amp; phân tán dữ liệu</span>
+        </div>
+        <svg class="bpmn-svg" viewBox="0 0 1120 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ BPMN hiện trạng As-Is của Vindrink">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+          </defs>
+
+          <!-- Pool border -->
+          <rect x="4" y="4" width="1112" height="422" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+          <!-- Lane 1: Kênh bán & KH -->
+          <rect x="4" y="4" width="1112" height="96" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <rect x="4" y="4" width="150" height="96" fill="#E0F2FE" stroke="#CBD5E1"/>
+          <text x="79" y="45" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="700" fill="#0C4A6E">Khách hàng / NPP</text>
+          <text x="79" y="64" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" fill="#0369A1">Thị trường · Sàn · Web</text>
+
+          <!-- Lane 2: NVKD -->
+          <rect x="4" y="100" width="1112" height="114" fill="#FFFBEB" stroke="#E2E8F0"/>
+          <rect x="4" y="100" width="150" height="114" fill="#FEF3C7" stroke="#CBD5E1"/>
+          <text x="79" y="150" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="700" fill="#92400E">70+ NVKD (2 miền)</text>
+          <text x="79" y="169" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" fill="#B45309">Zalo · Excel cá nhân</text>
+
+          <!-- Lane 3: Kế toán -->
+          <rect x="4" y="214" width="1112" height="106" fill="#FEF2F2" stroke="#E2E8F0"/>
+          <rect x="4" y="214" width="150" height="106" fill="#FEE2E2" stroke="#CBD5E1"/>
+          <text x="79" y="260" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="700" fill="#991B1B">Bộ phận Kế toán</text>
+          <text x="79" y="279" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" fill="#B91C1C">AMIS Kế toán (nhập tay)</text>
+
+          <!-- Lane 4: BLĐ -->
+          <rect x="4" y="320" width="1112" height="106" fill="#F1F5F9" stroke="#E2E8F0"/>
+          <rect x="4" y="320" width="150" height="106" fill="#E2E8F0" stroke="#CBD5E1"/>
+          <text x="79" y="366" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="700" fill="#1E293B">Giám đốc &amp; TPKD</text>
+          <text x="79" y="385" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" fill="#475569">Chờ báo cáo tổng hợp</text>
+
+          <!-- Start Event -->
+          <circle cx="194" cy="52" r="15" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="194" y="82" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" fill="#334155">Phát sinh nhu cầu</text>
+
+          <!-- Activity L1: Đặt hàng đa kênh -->
+          <rect x="245" y="26" width="185" height="52" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+          <text x="337" y="48" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#0F172A">Đặt hàng rời rạc</text>
+          <text x="337" y="65" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#475569">NPP, Sàn TMĐT, Web, Zalo</text>
+
+          <!-- Activity L2-1: Đi thị trường -->
+          <rect x="200" y="130" width="195" height="54" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="297" y="152" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#991B1B">Đi thị trường tự do</text>
+          <text x="297" y="169" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#7F1D1D">Không lộ trình GPS / KPI</text>
+          <!-- Bottleneck badge 1 -->
+          <rect x="208" y="110" width="96" height="18" rx="9" fill="#DC2626"/>
+          <text x="256" y="122" text-anchor="middle" font-family="Lexend" font-size="9.5" font-weight="700" fill="#FFFFFF">NÚT THẮT #1</text>
+
+          <!-- Activity L2-2: Gửi đơn Zalo -->
+          <rect x="445" y="130" width="195" height="54" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="542" y="152" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#991B1B">Gửi đơn lên nhóm Zalo</text>
+          <text x="542" y="169" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#7F1D1D">Nhắn hỏi công nợ, doanh số</text>
+
+          <!-- Gateway L3 -->
+          <polygon points="542,240 564,262 542,284 520,262" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+          <text x="542" y="266" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="800" fill="#92400E">X</text>
+          <text x="542" y="301" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#7F1D1D">Đủ thông tin?</text>
+
+          <!-- Activity L3: Nhập tay AMIS Kế toán -->
+          <rect x="615" y="236" width="215" height="54" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="722" y="258" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#991B1B">Nhập tay lên AMIS Kế toán</text>
+          <text x="722" y="275" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#7F1D1D">Xuất HĐ &amp; trả lời công nợ thủ công</text>
+          <!-- Bottleneck badge 2 -->
+          <rect x="675" y="218" width="96" height="18" rx="9" fill="#DC2626"/>
+          <text x="723" y="230" text-anchor="middle" font-family="Lexend" font-size="9.5" font-weight="700" fill="#FFFFFF">NÚT THẮT #2</text>
+
+          <!-- Artifact: Excel phân tán -->
+          <path d="M 885 130 L 985 130 L 997 142 L 997 184 L 885 184 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+          <polyline points="985,130 985,142 997,142" fill="none" stroke="#64748B" stroke-width="1.4"/>
+          <text x="941" y="154" text-anchor="middle" font-family="Lexend" font-size="10.5" font-weight="700" fill="#334155">File rời rạc</text>
+          <text x="941" y="170" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#64748B">Excel · Sheet · Sàn</text>
+
+          <!-- Activity L4: Tổng hợp thủ công -->
+          <rect x="680" y="346" width="265" height="54" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="812" y="368" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#991B1B">Thiếu báo cáo doanh số tức thời</text>
+          <text x="812" y="385" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#7F1D1D">Chậm quyết sách theo NPP, vùng, nhóm hàng</text>
+          <!-- Bottleneck badge 3 -->
+          <rect x="764" y="328" width="96" height="18" rx="9" fill="#DC2626"/>
+          <text x="812" y="340" text-anchor="middle" font-family="Lexend" font-size="9.5" font-weight="700" fill="#FFFFFF">NÚT THẮT #3</text>
+
+          <!-- End Event -->
+          <circle cx="1048" cy="373" r="15" fill="#FEE2E2" stroke="#DC2626" stroke-width="3.5"/>
+          <text x="1048" y="404" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" fill="#991B1B">Quyết định trễ</text>
+
+          <!-- Flows -->
+          <line x1="209" y1="52" x2="242" y2="52" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+          <line x1="337" y1="78" x2="337" y2="127" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+          <line x1="395" y1="157" x2="442" y2="157" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+          <line x1="542" y1="184" x2="542" y2="237" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+          <text x="588" y="207" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#DC2626">Gửi Zalo thủ công</text>
+
+          <line x1="564" y1="262" x2="612" y2="262" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+          <!-- Loop back on missing info -->
+          <path d="M 520 262 L 478 262 L 478 187" fill="none" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+          <text x="435" y="232" font-family="Plus Jakarta Sans" font-size="9.5" fill="#DC2626">Hỏi lại</text>
+
+          <line x1="722" y1="290" x2="722" y2="343" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+          <line x1="941" y1="184" x2="941" y2="343" stroke="#64748B" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arr-dark)"/>
+          <text x="995" y="268" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Ghép file tay</text>
+
+          <line x1="945" y1="373" x2="1030" y2="373" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+        </svg>
+        <div class="bpmn-legend">
+          <span class="lg-item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/></svg> Sự kiện bắt đầu</span>
+          <span class="lg-item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/></svg> Sự kiện kết thúc</span>
+          <span class="lg-item"><svg width="20" height="14"><rect x="1" y="1" width="18" height="12" rx="3" fill="#FFF" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3 2"/></svg> Điểm nghẽn thủ công</span>
+          <span class="lg-item"><svg width="16" height="16"><polygon points="8,1 15,8 8,15 1,8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/></svg> Cổng rẽ nhánh (Gateway)</span>
+          <span class="lg-item"><svg width="24" height="12"><line x1="0" y1="6" x2="22" y2="6" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 2"/></svg> Luồng trao đổi rời rạc (Zalo/Excel)</span>
+        </div>
+      </div>
+
+      <!-- 3 Pain Point Cards -->
+      <div class="grid-3 rv" style="--k:4">
+        <div class="card pain-card">
+          <span class="pain-tag">Điểm đau 01 · Giám sát Thị trường</span>
+          <h3 style="margin:0 0 8px; font-size:1.05rem;">Mù thông tin lịch trình &amp; quãng đường 70+ NVKD</h3>
+          <p style="margin:0 0 8px; font-size:0.88rem; opacity:0.88;"><strong>Biểu hiện:</strong> Chưa có công cụ quản lý kế hoạch và thực tế đi thị trường, lịch ghé thăm điểm bán cũng như tiến độ KPI doanh số của đội ngũ 2 miền Nam – Bắc.</p>
+          <p style="margin:0; font-size:0.86rem; color:#FCA5A5;"><strong>Hệ quả:</strong> Thất thoát nguồn lực thị trường, khó đánh giá độ phủ điểm bán và hiệu suất thực tế từng NVKD.</p>
+        </div>
+        <div class="card pain-card">
+          <span class="pain-tag">Điểm đau 02 · Dữ liệu &amp; Báo cáo BLĐ</span>
+          <h3 style="margin:0 0 8px; font-size:1.05rem;">Dữ liệu phân tán, thiếu báo cáo tức thời</h3>
+          <p style="margin:0 0 8px; font-size:0.88rem; opacity:0.88;"><strong>Biểu hiện:</strong> Dữ liệu khách hàng và đơn hàng nằm rải rác ở Excel, Google Trang tính, Sàn TMĐT và Website <a class="inline-link" href="https://vindrink.com/" target="_blank" rel="noopener">vindrink.com</a>.</p>
+          <p style="margin:0; font-size:0.86rem; color:#FCA5A5;"><strong>Hệ quả:</strong> Ban lãnh đạo không xem được ngay doanh số theo NPP, vùng miền hay loại hàng hóa để ra quyết sách kịp thời.</p>
+        </div>
+        <div class="card pain-card">
+          <span class="pain-tag">Điểm đau 03 · Đứt gãy Kinh doanh – Kế toán</span>
+          <h3 style="margin:0 0 8px; font-size:1.05rem;">Gửi đơn qua Zalo, nhập tay &amp; hỏi công nợ thủ công</h3>
+          <p style="margin:0 0 8px; font-size:0.88rem; opacity:0.88;"><strong>Biểu hiện:</strong> NVKD gửi thông tin đơn lên nhóm Zalo; Kế toán nhập tay lại lên AMIS Kế toán để phát hành hóa đơn; NVKD phải nhắn tin hỏi kế toán công nợ, doanh số.</p>
+          <p style="margin:0; font-size:0.86rem; color:#FCA5A5;"><strong>Hệ quả:</strong> Dễ sai sót khi nhập liệu trùng lặp, quá tải kế toán và lãng phí thời gian chờ đợi của cả hai bộ phận.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3: PHẦN 3 - GIẢI PHÁP MISA AMIS CRM ================= -->
+  <section class="board" id="p3" data-theme="light" data-title="3. Giải pháp MISA AMIS CRM">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 3 · Kiến trúc Giải pháp Đích (To-Be)</div>
+      <h2 class="sec-title rv" style="--k:1">Giải pháp <span class="g-blue">MISA AMIS CRM</span> hợp nhất &amp; liên thông AMIS Kế toán</h2>
+      <p class="sec-sub rv" style="--k:2">
+        Triển khai <a class="inline-link" href="https://amis.misa.vn/phan-mem-crm-amis/" target="_blank" rel="noopener">MISA AMIS CRM (Gói Professional)</a> tích hợp sẵn nghiệp vụ <a class="inline-link" href="https://amis.misa.vn/quan-ly-di-tuyen/" target="_blank" rel="noopener">Quản lý đi tuyến (DMS)</a>, <a class="inline-link" href="https://amis.misa.vn/156919/tu-dong-dong-bo-thong-tin-don-hang-tu-san-thuong-mai-dien-tu-shopee-tiktok-shop-lazada/" target="_blank" rel="noopener">đồng bộ đa kênh Sàn/Web</a> và <a class="inline-link" href="https://helpact.misa.vn/kb/ket-noi-du-lieu-giua-amis-ke-toan-voi-amis-ban-hang/" target="_blank" rel="noopener">liên thông trực tiếp với AMIS Kế toán</a> mà Vindrink đang vận hành.
+      </p>
+
+      <!-- BPMN TO-BE SVG -->
+      <div class="bpmn-box rv" style="--k:3">
+        <div class="bpmn-head">
+          <div class="bpmn-title">Sơ đồ Quy trình Mới (To-Be) — Chuẩn BPMN 2.0 Swimlane</div>
+          <span class="bpmn-tag tobe">Nhập 1 lần · Tự động liên thông 2 chiều</span>
+        </div>
+        <svg class="bpmn-svg" viewBox="0 0 1120 495" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ BPMN giải pháp To-Be MISA AMIS CRM cho Vindrink">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D56DF" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+            <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+            </marker>
+          </defs>
+
+          <rect x="4" y="4" width="1112" height="487" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+          <!-- Lane 1: Khách hàng / Đa kênh -->
+          <rect x="4" y="4" width="1112" height="86" fill="#F0F9FF" stroke="#E2E8F0"/>
+          <rect x="4" y="4" width="160" height="86" fill="#BAE6FD" stroke="#CBD5E1"/>
+          <text x="84" y="42" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#0C4A6E">Khách hàng / NPP</text>
+          <text x="84" y="59" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#0369A1">Sàn TMĐT · Web · Cổng NPP</text>
+
+          <!-- Lane 2: NVKD AMIS CRM Mobile -->
+          <rect x="4" y="90" width="1112" height="106" fill="#EFF6FF" stroke="#E2E8F0"/>
+          <rect x="4" y="90" width="160" height="106" fill="#BFDBFE" stroke="#CBD5E1"/>
+          <text x="84" y="136" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#1E3A8A">70+ NVKD (Nam–Bắc)</text>
+          <text x="84" y="153" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" fill="#1D4ED8">AMIS CRM Mobile</text>
+
+          <!-- Lane 3: TPKD & BLĐ -->
+          <rect x="4" y="196" width="1112" height="104" fill="#FFFBEB" stroke="#E2E8F0"/>
+          <rect x="4" y="196" width="160" height="104" fill="#FDE68A" stroke="#CBD5E1"/>
+          <text x="84" y="241" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#92400E">TPKD &amp; Ban Giám đốc</text>
+          <text x="84" y="258" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" fill="#B45309">AMIS CRM &amp; MISA AVA</text>
+
+          <!-- Lane 4: Kế toán - AMIS Kế toán -->
+          <rect x="4" y="300" width="1112" height="108" fill="#ECFDF5" stroke="#E2E8F0"/>
+          <rect x="4" y="300" width="160" height="108" fill="#A7F3D0" stroke="#CBD5E1"/>
+          <text x="84" y="346" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#065F46">Kế toán &amp; Kho</text>
+          <text x="84" y="363" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" fill="#047857">AMIS Kế toán (Giữ nguyên)</text>
+
+          <!-- Lane 5: Dữ liệu chung hợp nhất -->
+          <rect x="4" y="408" width="1112" height="83" fill="#0B358C" stroke="#08235E"/>
+          <rect x="4" y="408" width="160" height="83" fill="#08235E" stroke="#1E40AF"/>
+          <text x="84" y="445" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="700" fill="#FBBF24">Dữ liệu chung</text>
+          <text x="84" y="462" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" fill="#DBEAFE">Nền tảng MISA AMIS</text>
+
+          <!-- Shared Data Banner -->
+          <rect x="190" y="423" width="895" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="#60A5FA" stroke-dasharray="4 3"/>
+          <text x="637" y="445" text-anchor="middle" font-family="Lexend" font-size="12" font-weight="700" fill="#FFFFFF">Một hồ sơ Khách hàng / NPP duy nhất · Nhập một lần, mọi bộ phận dùng chung</text>
+          <text x="637" y="463" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" fill="#BFDBFE">Đồng bộ danh mục Hàng hóa · Chính sách giá &amp; KM · Tồn kho thực tế · Công nợ · Doanh số vùng Nam – Bắc</text>
+
+          <!-- Start Event -->
+          <circle cx="202" cy="47" r="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="202" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#0F172A">Kế hoạch / Đơn</text>
+
+          <!-- L1 Activity -->
+          <rect x="255" y="21" width="215" height="52" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+          <text x="362" y="43" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#0F172A">Đơn từ Sàn TMĐT, Web &amp; Cổng NPP</text>
+          <text x="362" y="60" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Shopee, TikTok, Lazada, vindrink.com</text>
+
+          <!-- L2-1 Activity: Check-in GPS -->
+          <rect x="188" y="116" width="188" height="54" rx="10" fill="#FFFFFF" stroke="#0D56DF" stroke-width="1.8"/>
+          <text x="282" y="138" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#1E3A8A">Đi tuyến &amp; Check-in GPS</text>
+          <text x="282" y="155" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Ghi nhận lộ trình, ảnh trưng bày</text>
+
+          <!-- L2-2 Activity: Tra tồn kho & Lên đơn -->
+          <rect x="415" y="116" width="215" height="54" rx="10" fill="#FFFFFF" stroke="#0D56DF" stroke-width="1.8"/>
+          <text x="522" y="138" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#1E3A8A">Tra tồn kho/công nợ &amp; Lên đơn</text>
+          <text x="522" y="155" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Áp KM tự động · Đẩy đơn 1 chạm</text>
+
+          <!-- L3 Gateway: Duyệt CK / Hạn mức -->
+          <polygon points="522,226 544,248 522,270 500,248" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+          <text x="522" y="252" text-anchor="middle" font-family="Lexend" font-size="11.5" font-weight="800" fill="#92400E">X</text>
+          <text x="442" y="252" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#92400E">Cần duyệt CK /</text>
+          <text x="442" y="264" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#92400E">hạn mức nợ?</text>
+
+          <!-- L3 Activity 1: Duyệt nhanh -->
+          <rect x="595" y="221" width="165" height="52" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+          <text x="677" y="243" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#92400E">Phê duyệt trên Mobile</text>
+          <text x="677" y="260" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">1 chạm duyệt chiết khấu/nợ</text>
+
+          <!-- L3 Activity 2: Báo cáo BLĐ & AI -->
+          <rect x="820" y="221" width="210" height="52" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+          <text x="925" y="243" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#92400E">Dashboard &amp; AI MISA AVA</text>
+          <text x="925" y="260" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">KPI · Doanh số NPP/Vùng/Hàng</text>
+
+          <!-- L4 Activity 1: Tự động nhận đơn -->
+          <rect x="595" y="326" width="205" height="54" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+          <text x="697" y="348" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#065F46">Nhận đơn tự động &amp; Xuất HĐ</text>
+          <text x="697" y="365" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Không nhập tay · Trừ tồn kho</text>
+
+          <!-- L4 Activity 2: Ghi nhận công nợ -->
+          <rect x="840" y="326" width="190" height="54" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+          <text x="935" y="348" text-anchor="middle" font-family="Lexend" font-size="11" font-weight="700" fill="#065F46">Đồng bộ ngược Công nợ</text>
+          <text x="935" y="365" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Trả số dư &amp; doanh số về CRM</text>
+
+          <!-- End Event -->
+          <circle cx="1072" cy="247" r="14" fill="#D1FAE5" stroke="#059669" stroke-width="3.5"/>
+          <text x="1072" y="276" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#065F46">Hoàn tất</text>
+
+          <!-- Artifact Annotation -->
+          <path d="M 730 112 L 898 112 L 908 122 L 908 168 L 730 168 Z" fill="#FFFFFF" stroke="#0D56DF" stroke-width="1.2"/>
+          <polyline points="898,112 898,122 908,122" fill="none" stroke="#0D56DF" stroke-width="1.2"/>
+          <text x="819" y="135" text-anchor="middle" font-family="Lexend" font-size="10" font-weight="700" fill="#1E3A8A">Artifact · Hồ sơ 360°</text>
+          <text x="819" y="151" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#475569">Tự động gom đơn Sàn + Web + DMS</text>
+
+          <!-- Flows -->
+          <line x1="216" y1="47" x2="252" y2="47" stroke="#0D56DF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+          <!-- Tự đổ về CRM -->
+          <path d="M 470 47 L 522 47 L 522 113" fill="none" stroke="#0D56DF" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+          <text x="530" y="75" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#0D56DF">Tự đổ về CRM</text>
+
+          <line x1="376" y1="143" x2="412" y2="143" stroke="#0D56DF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+          <line x1="630" y1="143" x2="727" y2="143" stroke="#0D56DF" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+          <!-- To Gateway -->
+          <line x1="522" y1="170" x2="522" y2="223" stroke="#0D56DF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+          <!-- Gateway Yes -> Duyệt -->
+          <line x1="544" y1="248" x2="592" y2="248" stroke="#D97706" stroke-width="1.6" marker-end="url(#arr-gold)"/>
+          <text x="568" y="241" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9" font-weight="700" fill="#D97706">Có</text>
+
+          <!-- Gateway No -> thẳng Kế toán -->
+          <path d="M 522 270 L 522 353 L 592 353" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+          <text x="556" y="346" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9" font-weight="700" fill="#059669">Không · Đẩy đơn 1 chạm</text>
+
+          <!-- Duyệt -> Kế toán -->
+          <line x1="677" y1="273" x2="677" y2="323" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+          <line x1="800" y1="353" x2="837" y2="353" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+          <!-- Sync back to Dashboard & Shared Data -->
+          <line x1="935" y1="326" x2="935" y2="276" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+          <text x="992" y="302" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="700" fill="#059669">Real-time</text>
+          <line x1="1030" y1="247" x2="1055" y2="247" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+          <!-- Data association to bottom lane -->
+          <line x1="282" y1="170" x2="282" y2="420" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="2 3"/>
+          <line x1="697" y1="380" x2="697" y2="420" stroke="#34D399" stroke-width="1.4" stroke-dasharray="2 3"/>
+        </svg>
+        <div class="bpmn-legend">
+          <span class="lg-item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/></svg> Start / End Event</span>
+          <span class="lg-item"><svg width="20" height="14"><rect x="1" y="1" width="18" height="12" rx="3" fill="#FFF" stroke="#0D56DF" stroke-width="1.6"/></svg> Hoạt động (Activity)</span>
+          <span class="lg-item"><svg width="16" height="16"><polygon points="8,1 15,8 8,15 1,8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/></svg> Cổng điều kiện (XOR)</span>
+          <span class="lg-item"><svg width="24" height="12"><line x1="0" y1="6" x2="22" y2="6" stroke="#0D56DF" stroke-width="1.8"/></svg> Sequence Flow</span>
+          <span class="lg-item"><svg width="24" height="12"><line x1="0" y1="6" x2="22" y2="6" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 2"/></svg> Message Flow / Tự động đồng bộ</span>
+          <span class="lg-item"><svg width="16" height="16"><path d="M2,1 L11,1 L14,4 L14,15 L2,15 Z" fill="#FFF" stroke="#0D56DF" stroke-width="1.2"/></svg> Data Object (Artifact)</span>
+        </div>
+      </div>
+
+      <!-- Mapping Table -->
+      <div class="table-wrap rv" style="--k:4; margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Điểm đau / Nhu cầu của Vindrink</th>
+              <th style="width:27%;">Phân hệ &amp; Tính năng MISA AMIS</th>
+              <th style="width:45%;">Cách giải quyết cụ thể cho 70+ NVKD &amp; BLĐ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Quản lý lịch trình, quãng đường &amp; KPI của 70+ NVKD 2 miền</strong></td>
+              <td><a class="inline-link" href="https://amis.misa.vn/quan-ly-di-tuyen/" target="_blank" rel="noopener">AMIS CRM – Quản lý đi tuyến (DMS)</a> &amp; KPI</td>
+              <td>Lập kế hoạch tuyến bán hàng theo ngày/tuần; NVKD <a class="inline-link" href="https://helpcrm.misa.vn/kb/thuc-hien-va-theo-doi-ket-qua-di-tuyen/" target="_blank" rel="noopener">check-in GPS, chụp ảnh điểm bán</a> trên Mobile App; quản lý xem bản đồ lộ trình, quãng đường, tỷ lệ ghé thăm đúng tuyến và tiến độ KPI doanh số từng người tức thời.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tập trung data từ Excel, Sàn, Web &amp; Báo cáo BLĐ theo NPP/Vùng/Hàng</strong></td>
+              <td><a class="inline-link" href="https://amis.misa.vn/156919/tu-dong-dong-bo-thong-tin-don-hang-tu-san-thuong-mai-dien-tu-shopee-tiktok-shop-lazada/" target="_blank" rel="noopener">AMIS CRM – Đa kênh</a> &amp; Báo cáo điều hành</td>
+              <td>Gom toàn bộ hồ sơ khách hàng/NPP và đơn hàng từ Sàn TMĐT (Shopee, TikTok Shop, Lazada), Website và Cổng NPP tự đặt hàng về 1 kho dữ liệu duy nhất. BLĐ xem báo cáo real-time doanh số theo NPP, vùng Nam/Bắc và nhóm hàng (Kẹo, Đồ uống, Snack, Đồ chơi…).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Xóa cảnh gửi đơn Zalo, nhập tay &amp; nhắn hỏi công nợ kế toán</strong></td>
+              <td><a class="inline-link" href="https://helpact.misa.vn/kb/ket-noi-du-lieu-giua-amis-ke-toan-voi-amis-ban-hang/" target="_blank" rel="noopener">Liên thông 2 chiều AMIS CRM ↔ AMIS Kế toán</a></td>
+              <td>NVKD tự tra cứu tồn kho &amp; <a class="inline-link" href="https://helpcrm.misa.vn/kb/xem-cong-no-hien-tai-cua-khach-hang-va-chi-tiet-cac-phat-sinh-cong-no/" target="_blank" rel="noopener">công nợ khách hàng</a> ngay trên CRM; đơn hàng &amp; đề nghị xuất hóa đơn đồng bộ tự động sang AMIS Kế toán chỉ 1 chạm — loại bỏ nhập liệu trùng lặp và sai sót.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3 Interactive UI Preview Cards (Click to zoom in Lightbox) -->
+      <div class="grid-3 rv" style="--k:5; margin-top:20px;">
+        <div class="ui-card" style="margin-top:20px;" data-lb="lb1" tabindex="0" role="button" aria-label="Phóng to minh họa giao diện Quản lý đi tuyến GPS">
+          <div class="ui-mock">
+            <div class="ui-bar">
+              <span class="ui-dots"><i></i><i></i><i></i></span>
+              <span>AMIS CRM Mobile · Đi tuyến GPS</span>
+              <span class="mini-pill ok">Minh họa</span>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:10px; font-size:0.78rem;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>NVKD: Nguyễn Minh Anh (Miền Bắc)</strong>
+                <span class="mini-pill ok">Đã check-in 8/10 NPP</span>
+              </div>
+              <div style="display:flex; gap:6px; margin-bottom:8px;">
+                <div style="flex:1; background:#EFF6FF; padding:6px 8px; border-radius:8px;"><strong>24,6 km</strong><br/><span style="color:#64748B;">Quãng đường</span></div>
+                <div style="flex:1; background:#FEF3C7; padding:6px 8px; border-radius:8px;"><strong>6 đơn</strong><br/><span style="color:#64748B;">84,5 triệu</span></div>
+              </div>
+              <div style="color:#059669; font-weight:600;">✓ NPP Thành Đạt (Hà Đông) · 09:42 · GPS khớp 12m</div>
+            </div>
+          </div>
+          <div class="ui-caption">
+            <h4>1. Giám sát đi tuyến GPS &amp; Lên đơn tại điểm bán</h4>
+            <p>Bấm để phóng to — Theo dõi lộ trình 70+ NVKD 2 miền Nam – Bắc theo thời gian thực.</p>
+          </div>
+        </div>
+
+        <div class="ui-card" style="margin-top:20px;" data-lb="lb2" tabindex="0" role="button" aria-label="Phóng to minh họa Dashboard Doanh số BLĐ">
+          <div class="ui-mock">
+            <div class="ui-bar">
+              <span class="ui-dots"><i></i><i></i><i></i></span>
+              <span>Dashboard BLĐ · Doanh số Real-time</span>
+              <span class="mini-pill blue">Minh họa</span>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:10px; font-size:0.78rem;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <strong>Doanh số tháng (Nam – Bắc)</strong>
+                <span class="mini-pill gold">Đạt 88% KPI</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:76px;">Kẹo Funday</span><div style="flex:1; height:8px; background:#E2E8F0; border-radius:99px;"><div style="width:82%; height:100%; background:#0D56DF; border-radius:99px;"></div></div><strong>42%</strong></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:76px;">Eastroc</span><div style="flex:1; height:8px; background:#E2E8F0; border-radius:99px;"><div style="width:62%; height:100%; background:#F59E0B; border-radius:99px;"></div></div><strong>29%</strong></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:76px;">Wolfoo/Snack</span><div style="flex:1; height:8px; background:#E2E8F0; border-radius:99px;"><div style="width:45%; height:100%; background:#10B981; border-radius:99px;"></div></div><strong>19%</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-caption">
+            <h4>2. Báo cáo doanh số theo NPP, Vùng &amp; Nhóm hàng</h4>
+            <p>Bấm để phóng to — So sánh tức thời miền Bắc/miền Nam, Top NPP và tỷ lệ hoàn thành KPI.</p>
+          </div>
+        </div>
+
+        <div class="ui-card" style="margin-top:20px;" data-lb="lb3" tabindex="0" role="button" aria-label="Phóng to minh họa Liên thông AMIS CRM và AMIS Kế toán">
+          <div class="ui-mock">
+            <div class="ui-bar">
+              <span class="ui-dots"><i></i><i></i><i></i></span>
+              <span>AMIS CRM ↔ AMIS Kế toán</span>
+              <span class="mini-pill ok">Đồng bộ 2 chiều</span>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:10px; font-size:0.78rem;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>ĐH #VD-2026-1048 · NPP Minh Phát</strong>
+                <span class="mini-pill ok">Đã xuất HĐĐT</span>
+              </div>
+              <div style="color:#334155; margin-bottom:6px;">Tồn kho Kẹo thảo mộc Funday: <strong style="color:#0D56DF;">1.240 thùng</strong></div>
+              <div style="color:#334155;">Công nợ hiện tại: <strong style="color:#D97706;">32.400.000đ</strong> (Trong hạn mức)</div>
+            </div>
+          </div>
+          <div class="ui-caption">
+            <h4>3. Liên thông đơn hàng, tồn kho &amp; công nợ tự động</h4>
+            <p>Bấm để phóng to — NVKD tự tra cứu ngay, Kế toán không phải nhập tay từ Zalo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4: PHẦN 4 - LỢI ÍCH & SỨC MẠNH AI ================= -->
+  <section class="board" id="p4" data-theme="dark" data-title="4. Lợi ích & Trợ lý AI">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 4 · Giá trị Mang lại cho Doanh nghiệp</div>
+      <h2 class="sec-title rv" style="--k:1">Lợi ích đột phá cho Lãnh đạo, Đội ngũ &amp; <span class="g">Trợ lý AI MISA AVA</span></h2>
+      <p class="sec-sub rv" style="--k:2">
+        Chuyển dịch từ điều hành cảm tính sang quản trị dựa trên dữ liệu thời gian thực, giải phóng nguồn lực cho hơn 70 NVKD, Kế toán và Ban lãnh đạo Vindrink.
+      </p>
+
+      <div class="grid-3 rv" style="--k:3">
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom:10px;">Ban Giám đốc &amp; TPKD</div>
+          <h3 style="margin:0 0 10px; font-size:1.1rem;">Điều hành tức thời 2 miền Nam – Bắc</h3>
+          <ul class="clean-list">
+            <li>Xem báo cáo doanh số real-time theo <strong>từng NPP, vùng miền, nhóm hàng hóa</strong> (Kẹo, Đồ uống, Snack, Đồ chơi…) ngay trên điện thoại.</li>
+            <li>Kiểm soát minh bạch lịch trình, quãng đường di chuyển và độ phủ thị trường của <strong>70+ NVKD</strong>, chấm dứt thất thoát nguồn lực.</li>
+            <li>Đo lường hiệu quả chương trình khuyến mại &amp; đưa ra quyết sách nhập hàng, đẩy tồn kho kịp thời.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom:10px;">70+ NVKD &amp; Bộ phận Kế toán</div>
+          <h3 style="margin:0 0 10px; font-size:1.1rem;">Giảm sai sót &amp; nhân đôi tốc độ xử lý</h3>
+          <ul class="clean-list">
+            <li>NVKD check-in GPS, tra tồn kho, xem công nợ và lên đơn trong <strong>30 giây ngay tại điểm bán</strong> — không còn nhắn Zalo hỏi kế toán.</li>
+            <li>Kế toán nhận đơn đồng bộ tự động vào <strong>AMIS Kế toán</strong>, phát hành hóa đơn nhanh gọn, giảm tối đa sai sót nhập liệu tay.</li>
+            <li>Hồ sơ khách hàng từ Excel, Sàn TMĐT, Website được chuẩn hóa tập trung, không thất thoát data khi nhân sự nghỉ việc.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color: rgba(251, 191, 36, 0.45); background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(13, 86, 223, 0.22));">
+          <div class="eyebrow" style="margin-bottom:10px;">AI Agent · MISA AVA</div>
+          <h3 style="margin:0 0 10px; font-size:1.1rem;"><a class="inline-link" href="https://helpcrm.misa.vn/kb/tro-thu-ai-tren-amis-crm/" target="_blank" rel="noopener">Trợ lý AI MISA AVA</a> x3 năng suất bán hàng</h3>
+          <ul class="clean-list">
+            <li><strong>Phân tích kinh doanh tức thì:</strong> Tự động đọc báo cáo doanh số theo vùng/NPP, chỉ ra nhóm hàng tăng trưởng và cảnh báo NPP giảm sức mua.</li>
+            <li><strong>Quét biển hiệu &amp; nhập liệu nhanh:</strong> NVKD chụp ảnh biển hiệu cửa hàng/NPP mới, AI tự động tạo hồ sơ khách hàng trên CRM.</li>
+            <li><strong>Tóm tắt khách hàng 360°:</strong> Tự động tổng hợp lịch sử đặt hàng, công nợ và gợi ý sản phẩm bán chéo trước khi NVKD vào thăm NPP.</li>
+            <li><strong>Hỏi đáp ngôn ngữ tự nhiên:</strong> Giám đốc hỏi trực tiếp bằng giọng nói/văn bản để lấy ngay số liệu doanh số, KPI trong vài giây.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-4 rv" style="--k:4; margin-top:18px;">
+        <div class="card" style="margin-top:18px; text-align:center;">
+          <div class="kpi-num">0 lần</div>
+          <div class="kpi-label">Nhập lại đơn từ Zalo</div>
+          <div class="kpi-desc">Đồng bộ 1 chạm CRM → AMIS Kế toán</div>
+        </div>
+        <div class="card" style="margin-top:18px; text-align:center;">
+          <div class="kpi-num">100%</div>
+          <div class="kpi-label">Minh bạch đi tuyến GPS</div>
+          <div class="kpi-desc">Giám sát 70+ NVKD Nam – Bắc</div>
+        </div>
+        <div class="card" style="margin-top:18px; text-align:center;">
+          <div class="kpi-num">Real-time</div>
+          <div class="kpi-label">Báo cáo doanh số BLĐ</div>
+          <div class="kpi-desc">Theo NPP, vùng miền &amp; nhóm hàng</div>
+        </div>
+        <div class="card" style="margin-top:18px; text-align:center;">
+          <div class="kpi-num">1 nguồn</div>
+          <div class="kpi-label">Dữ liệu khách hàng duy nhất</div>
+          <div class="kpi-desc">Hợp nhất Excel · Sàn · Web · DMS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5: PHẦN 5 - LỘ TRÌNH TRIỂN KHAI 30 NGÀY ================= -->
+  <section class="board" id="p5" data-theme="light" data-title="5. Lộ trình 30 ngày">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 5 · Kế hoạch Triển khai Chuẩn hóa</div>
+      <h2 class="sec-title rv" style="--k:1">Lộ trình triển khai <span class="g-blue">30 ngày</span> &amp; Ban dự án 2 bên</h2>
+      <p class="sec-sub rv" style="--k:2">
+        Thiết kế gọn nhẹ để đội ngũ hơn 70 NVKD ở 2 miền Nam – Bắc nhanh chóng làm quen trên Mobile App, không làm gián đoạn hoạt động bán hàng hằng ngày.
+      </p>
+
+      <!-- Interactive 30-day Timeline -->
+      <div class="tl-tabs rv" style="--k:3" role="tablist" aria-label="Kế hoạch 30 ngày">
+        <button class="tl-tab active" data-step="0" role="tab" aria-selected="true">
+          <div class="tl-day">Ngày 01 – 05</div>
+          <div class="tl-name">1. Khởi động &amp; Khảo sát</div>
+        </button>
+        <button class="tl-tab" data-step="1" role="tab" aria-selected="false">
+          <div class="tl-day">Ngày 06 – 12</div>
+          <div class="tl-name">2. Cấu hình &amp; Liên thông</div>
+        </button>
+        <button class="tl-tab" data-step="2" role="tab" aria-selected="false">
+          <div class="tl-day">Ngày 13 – 22</div>
+          <div class="tl-name">3. Đào tạo 2 miền &amp; Pilot</div>
+        </button>
+        <button class="tl-tab" data-step="3" role="tab" aria-selected="false">
+          <div class="tl-day">Ngày 23 – 30</div>
+          <div class="tl-name">4. Go-Live &amp; Nghiệm thu</div>
+        </button>
+      </div>
+
+      <div class="tl-detail rv" style="--k:4" id="tlDetail"></div>
+
+      <!-- Two-sided project leads + Process list -->
+      <div class="grid-2 rv" style="--k:5; margin-top:18px;">
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0 0 10px; font-size:1.02rem; color:var(--vd-blue-900);">Đầu mối Ban dự án 2 bên</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.86rem;">
+            <div style="background:var(--vd-blue-50); padding:12px; border-radius:12px;">
+              <strong style="color:var(--vd-blue-800);">Ban dự án MISA</strong>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Quản trị dự án:</strong> Điều phối tiến độ 30 ngày &amp; cam kết đầu ra.</li>
+                <li><strong>Chuyên viên tư vấn/triển khai:</strong> Cấu hình, kết nối AMIS Kế toán, đào tạo 2 miền.</li>
+                <li><strong>Hỗ trợ kỹ thuật 24/7:</strong> Xử lý phát sinh trong &amp; sau Go-Live.</li>
+              </ul>
+            </div>
+            <div style="background:#FFFBEB; padding:12px; border-radius:12px;">
+              <strong style="color:#92400E;">Ban dự án Vindrink</strong>
+              <ul class="clean-list" style="margin-top:6px;">
+                <li><strong>Trưởng ban dự án:</strong> Giám đốc (phê duyệt quy trình &amp; thúc đẩy áp dụng).</li>
+                <li><strong>Điều phối triển khai:</strong> Trưởng phòng Kinh doanh (chuẩn hóa tuyến, KPI).</li>
+                <li><strong>Key User:</strong> Kế toán (đối soát đồng bộ) &amp; Giám sát bán hàng Nam – Bắc.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0 0 10px; font-size:1.02rem; color:var(--vd-blue-900);">Danh mục 6 Quy trình Nghiệp vụ Số hóa</h3>
+          <ul class="clean-list">
+            <li><strong>QT01:</strong> Lập kế hoạch tuyến bán hàng, phân vùng Nam – Bắc &amp; Check-in GPS trên Mobile.</li>
+            <li><strong>QT02:</strong> Chuẩn hóa &amp; tập trung dữ liệu Khách hàng/NPP từ Excel, Sàn TMĐT, Web.</li>
+            <li><strong>QT03:</strong> Lập báo giá, đơn hàng, áp chính sách giá &amp; chương trình khuyến mại tự động.</li>
+            <li><strong>QT04:</strong> Phê duyệt chiết khấu &amp; đơn hàng vượt hạn mức công nợ trên Mobile/Web.</li>
+            <li><strong>QT05:</strong> Liên thông Đơn hàng – Tồn kho – Xuất hóa đơn – Công nợ 2 chiều với AMIS Kế toán.</li>
+            <li><strong>QT06:</strong> Giao, theo dõi KPI doanh số 70+ NVKD &amp; hệ thống báo cáo điều hành BLĐ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6: PHẦN 6 - ĐỀ XUẤT PHƯƠNG ÁN ĐẦU TƯ ================= -->
+  <section class="board" id="p6" data-theme="dark" data-title="6. Phương án đầu tư">
+    <div class="wrap">
+      <div class="eyebrow rv" style="--k:0">Phần 6 · Đề xuất Phương án Đầu tư &amp; Báo giá chuẩn MISA</div>
+      <h2 class="sec-title rv" style="--k:1">Phương án đầu tư <span class="g">MISA AMIS CRM</span> tối ưu cho 76 người dùng</h2>
+      <p class="sec-sub rv" style="--k:2">
+        Đơn giá niêm yết tham chiếu từ <a class="inline-link" href="https://amis.misa.vn/bang-gia-phan-mem-misa-amis-crm/" target="_blank" rel="noopener">Bảng giá MISA AMIS CRM</a> &amp; <a class="inline-link" href="https://amis.misa.vn/293039/bao-gia-phan-mem-amis-crm/" target="_blank" rel="noopener">Báo giá chi tiết 2026</a> (<a class="inline-link" href="https://store.misa.vn/" target="_blank" rel="noopener">store.misa.vn</a>). Quy mô dự kiến <strong>76 người dùng</strong> (phủ trọn hơn 70 NVKD 2 miền Nam – Bắc + Ban Giám đốc &amp; Trưởng phòng KD, theo quy cách gói cơ bản 10 user + 22 gói thêm 3 user).
+      </p>
+
+      <!-- Detail 1-Year Table -->
+      <div class="dark-table-wrap rv" style="--k:3; margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Phần mềm / Hạng mục</th>
+              <th>Gói sản phẩm</th>
+              <th>Quy mô</th>
+              <th>Đơn giá 1 năm</th>
+              <th>Thành tiền 1 năm</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>MISA AMIS CRM</strong> (Cơ bản)</td>
+              <td>Professional (22 tính năng)</td>
+              <td>10 người dùng</td>
+              <td>12.600.000 VND</td>
+              <td><strong>12.600.000 VND</strong></td>
+              <td>Đủ DMS đi tuyến, Sàn TMĐT/Web, Cổng NPP, API</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Mua thêm người dùng AMIS CRM</strong></td>
+              <td>Gói thêm 3 người dùng (Pro)</td>
+              <td>22 gói (66 người dùng)</td>
+              <td>3.780.000 VND/gói</td>
+              <td><strong>83.160.000 VND</strong></td>
+              <td>105.000 VND/user/tháng · Tổng 76 người dùng</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Liên thông AMIS CRM ↔ AMIS Kế toán</strong></td>
+              <td>Tích hợp hệ sinh thái</td>
+              <td>Toàn đơn vị</td>
+              <td>0 VND</td>
+              <td><strong>0 VND</strong></td>
+              <td>Tích hợp sẵn với AMIS Kế toán đang dùng</td>
+            </tr>
+            <tr style="background: rgba(245, 158, 11, 0.14);">
+              <td colspan="5" style="text-align:right; font-family:var(--font-head); font-weight:700; color:#FDE68A;">TỔNG CHI PHÍ THUÊ BAO BẢN QUYỀN 01 NĂM (Không chịu thuế GTGT)</td>
+              <td colspan="2" style="font-family:var(--font-head); font-size:1.08rem; font-weight:800; color:#FBBF24;">95.760.000 VND / năm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rv" style="--k:3; font-size:0.82rem; opacity:0.82; margin:8px 0 22px;">
+        * <em>Lưu ý tách riêng:</em> Phí dịch vụ đào tạo &amp; tư vấn triển khai (nếu Vindrink chọn gói đào tạo riêng trực tiếp/online tại 2 miền Nam – Bắc) được tính <strong>thu 1 lần</strong>, không áp dụng chiết khấu chu kỳ năm. Với quy mô trên 20 Sales, MISA sẽ áp dụng thêm chính sách tư vấn tối ưu khi chốt hợp đồng chính thức.
+      </p>
+
+      <!-- 4 Multi-year Investment Cards -->
+      <div class="grid-4 rv" style="--k:4">
+        <div class="plan-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">01 NĂM · 12 THÁNG</div>
+            <div class="plan-strike" style="visibility:hidden;">0 VND</div>
+            <div class="plan-total">95.760.000 VND</div>
+            <div class="plan-save" style="background:rgba(255,255,255,0.12); color:#E2E8F0;">Nguyên giá (0%)</div>
+          </div>
+          <div style="font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:12px;">
+            <div>Chi phí tháng: <strong>7.980.000 VND/tháng</strong></div>
+            <div style="opacity:0.82;">Bình quân: <strong>105.000 VND</strong>/user/tháng</div>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">02 NĂM · 24 THÁNG</div>
+            <div class="plan-strike">191.520.000 VND</div>
+            <div class="plan-total">172.368.000 VND</div>
+            <div class="plan-save">Giảm 10% · Tiết kiệm 19.152.000 VND</div>
+          </div>
+          <div style="font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:12px;">
+            <div>Chi phí tháng: <strong>7.182.000 VND/tháng</strong></div>
+            <div style="opacity:0.82;">Bình quân: <strong>94.500 VND</strong>/user/tháng</div>
+          </div>
+        </div>
+
+        <div class="plan-card rec">
+          <span class="rec-badge">KHUYÊN DÙNG</span>
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">03 NĂM · 36 THÁNG</div>
+            <div class="plan-strike">287.280.000 VND</div>
+            <div class="plan-total">244.188.000 VND</div>
+            <div class="plan-save">Giảm 15% · Tiết kiệm 43.092.000 VND</div>
+          </div>
+          <div style="font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.16); padding-top:12px;">
+            <div>Chi phí tháng: <strong>6.783.000 VND/tháng</strong></div>
+            <div style="opacity:0.9;">Bình quân: <strong>89.250 VND</strong>/user/tháng</div>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">05 NĂM · 60 THÁNG</div>
+            <div class="plan-strike">478.800.000 VND</div>
+            <div class="plan-total">383.040.000 VND</div>
+            <div class="plan-save">Giảm 20% · Tiết kiệm 95.760.000 VND</div>
+          </div>
+          <div style="font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.12); padding-top:12px;">
+            <div>Chi phí tháng: <strong>6.384.000 VND/tháng</strong></div>
+            <div style="opacity:0.82;">Bình quân: <strong>84.000 VND</strong>/user/tháng</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Monthly Cost Comparison Bars -->
+      <div class="card rv" style="--k:5; margin-top:18px;">
+        <h3 style="margin:0 0 14px; font-size:0.98rem; color:var(--vd-gold-400);">So sánh chi phí bình quân theo tháng giữa 4 phương án</h3>
+        <div class="bar-row">
+          <span>Gói 01 năm (0%)</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+          <strong style="text-align:right;">7.980.000 VND/th</strong>
+        </div>
+        <div class="bar-row">
+          <span>Gói 02 năm (-10%)</span>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+          <strong style="text-align:right;">7.182.000 VND/th</strong>
+        </div>
+        <div class="bar-row">
+          <span>Gói 03 năm (-15%)</span>
+          <div class="bar-track"><div class="bar-fill" style="width:85%; background:linear-gradient(90deg, #F59E0B, #34D399);"></div></div>
+          <strong style="text-align:right; color:#FDE68A;">6.783.000 VND/th</strong>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <span>Gói 05 năm (-20%)</span>
+          <div class="bar-track"><div class="bar-fill" style="width:80%; background:linear-gradient(90deg, #10B981, #38BDF8);"></div></div>
+          <strong style="text-align:right; color:#6EE7B7;">6.384.000 VND/th</strong>
+        </div>
+      </div>
+
+      <!-- 6-step contract roadmap + 5 standard terms -->
+      <div class="rv" style="--k:6; margin-top:20px;">
+        <h3 style="margin:0 0 12px; font-size:1rem; color:#FFFFFF;">Lộ trình triển khai hợp đồng (6 bước chuẩn MISA)</h3>
+        <div class="steps-grid">
+          <div class="step-box"><div class="step-num">Bước 1</div>MISA gửi khách hàng báo giá có đầy đủ thông tin MISA, tài khoản và số tiền sản phẩm.</div>
+          <div class="step-box"><div class="step-num">Bước 2</div>Khách hàng kiểm tra thông tin báo giá và chọn phương án phù hợp. MISA gửi lại hợp đồng triển khai chính thức.</div>
+          <div class="step-box"><div class="step-num">Bước 3</div>Khách hàng thanh toán cho MISA bằng hình thức chuyển khoản theo thông tin đã có trên hợp đồng theo lộ trình.</div>
+          <div class="step-box"><div class="step-num">Bước 4</div>Sau khi nhận được thanh toán, trong vòng 01 ngày làm việc MISA cấp bản quyền, xuất hóa đơn tài chính cho đơn vị.</div>
+          <div class="step-box"><div class="step-num">Bước 5</div>Khách hàng tham gia đào tạo.</div>
+          <div class="step-box"><div class="step-num">Bước 6</div>Hỗ trợ sau bán hàng.</div>
+        </div>
+      </div>
+
+      <div class="card rv" style="--k:7; margin-top:16px;">
+        <h3 style="margin:0 0 10px; font-size:0.98rem; color:var(--vd-gold-400);">Quy định chung</h3>
+        <ul class="clean-list">
+          <li>Khách hàng thanh toán 100% giá trị phần mềm.</li>
+          <li>Phí thuê bao hàng năm được tính theo kỳ 12 tháng/lần.</li>
+          <li>Trường hợp khách hàng muốn chuyển đổi lên gói nhiều nghiệp vụ hơn, khách hàng sẽ thanh toán cho MISA khoản phí thuê bao chênh lệch giữa hai gói theo thời gian sử dụng còn lại của khách hàng.</li>
+          <li>Số lượng người dùng tại mỗi gói là số lượng cố định, quý khách hàng có thể tăng thêm người dùng tại mỗi gói bằng cách mua thêm gói sản phẩm tương ứng.</li>
+          <li>Phần mềm và dịch vụ của MISA không thuộc đối tượng chịu thuế GTGT nên Quý khách không cần phải trả thêm tiền thuế GTGT.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 7: CLOSING ================= -->
+  <section class="board" id="closing" data-theme="light" data-title="Liên hệ & Bước tiếp theo">
+    <div class="wrap" style="text-align:center; max-width:860px;">
+      <div class="eyebrow rv" style="--k:0">Sẵn sàng đồng hành cùng Vindrink</div>
+      <h2 class="sec-title rv" style="--k:1">Trân trọng cảm ơn Ban Giám đốc &amp; Trưởng phòng Kinh doanh <span class="g-blue">VINDRINK</span></h2>
+      <p class="sec-sub rv" style="--k:2; margin-left:auto; margin-right:auto;">
+        Bước tiếp theo đề xuất: Tổ chức buổi <strong>Demo trực tiếp 45 phút trên dữ liệu mẫu Vindrink</strong> (Check-in đi tuyến GPS, đẩy đơn 1 chạm sang AMIS Kế toán và báo cáo doanh số theo NPP/vùng/nhóm hàng) để Ban lãnh đạo trải nghiệm thực tế trước khi chốt phương án đầu tư.
+      </p>
+
+      <div class="card rv" style="--k:3; text-align:left; max-width:640px; margin:0 auto 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-family:var(--font-head); font-size:0.76rem; font-weight:700; color:var(--vd-gold-600); text-transform:uppercase;">Đầu mối tư vấn giải pháp MISA</div>
+            <div style="font-family:var(--font-head); font-size:1.25rem; font-weight:800; color:var(--vd-blue-900); margin:4px 0;">Nguyễn Quốc Vương</div>
+            <div style="font-size:0.9rem; color:var(--ink-700);">Chuyên viên Tư vấn Chuyển đổi số · Trung tâm Doanh nghiệp Vừa · Công ty Cổ phần MISA</div>
+          </div>
+          <div style="display:flex; gap:10px;" class="no-print">
+            <button class="btn-primary" onclick="window.print()">Xuất bản in PDF</button>
+            <a href="#cover" class="icon-btn" style="color:var(--vd-blue-800); border-color:var(--vd-blue-600); padding:11px 16px;">Về trang đầu ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="rv" style="--k:4; font-size:0.82rem; color:var(--ink-500);">
+        Tài liệu tham chiếu chính thức: <a class="inline-link" href="https://www.misa.vn/" target="_blank" rel="noopener">misa.vn</a> · <a class="inline-link" href="https://amis.misa.vn/" target="_blank" rel="noopener">amis.misa.vn</a> · <a class="inline-link" href="https://store.misa.vn/" target="_blank" rel="noopener">store.misa.vn</a> · <a class="inline-link" href="https://helpcrm.misa.vn/" target="_blank" rel="noopener">helpcrm.misa.vn</a> · <a class="inline-link" href="https://vindrink.com/" target="_blank" rel="noopener">vindrink.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-panel">
+      <button class="lb-close" id="lbClose" aria-label="Đóng">×</button>
+      <div id="lbBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const boards = Array.from(document.querySelectorAll('.board'));
+      const topbar = document.getElementById('topbar');
+      const dotsWrap = document.getElementById('dots');
+      const pager = document.getElementById('pager');
+      const pagerInfo = document.getElementById('pagerInfo');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const progress = document.getElementById('progress');
+      const chapLinks = Array.from(document.querySelectorAll('#chaps a'));
+
+      let currentIdx = 0;
+
+      // Build right dots
+      const countEl = document.createElement('div');
+      countEl.className = 'dots-count';
+      countEl.textContent = '01/' + String(boards.length).padStart(2, '0');
+      dotsWrap.appendChild(countEl);
+
+      const dotBtns = boards.map((b, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot-btn' + (i === 0 ? ' active' : '');
+        btn.setAttribute('data-label', b.dataset.title || ('Trang ' + (i + 1)));
+        btn.setAttribute('aria-label', b.dataset.title || ('Trang ' + (i + 1)));
+        btn.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(btn);
+        return btn;
+      });
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(boards.length - 1, idx));
+        boards[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function setActive(idx) {
+        currentIdx = idx;
+        const activeBoard = boards[idx];
+        const isLight = activeBoard.dataset.theme === 'light';
+
+        topbar.classList.toggle('is-light', isLight);
+        dotsWrap.classList.toggle('is-light', isLight);
+        pager.classList.toggle('is-light', isLight);
+
+        const num = String(idx + 1).padStart(2, '0');
+        const tot = String(boards.length).padStart(2, '0');
+        countEl.textContent = num + '/' + tot;
+        pagerInfo.textContent = num + ' / ' + tot;
+
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === boards.length - 1;
+
+        dotBtns.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+        const id = '#' + activeBoard.id;
+        chapLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+
+      // IntersectionObserver for scroll reveal & active slide
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              const idx = boards.indexOf(entry.target);
+              if (idx !== -1 && entry.intersectionRatio >= 0.35) {
+                setActive(idx);
+              }
+            }
+          });
+        },
+        { threshold: [0.15, 0.35, 0.6] }
+      );
+      boards.forEach((b) => observer.observe(b));
+
+      // Scroll progress bar + robust active detection
+      window.addEventListener('scroll', () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        progress.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+        const mid = window.scrollY + window.innerHeight * 0.4;
+        for (let i = boards.length - 1; i >= 0; i--) {
+          if (boards[i].offsetTop <= mid) {
+            if (currentIdx !== i) setActive(i);
+            break;
+          }
+        }
+      }, { passive: true });
+
+      prevBtn.addEventListener('click', () => goTo(currentIdx - 1));
+      nextBtn.addEventListener('click', () => goTo(currentIdx + 1));
+      homeBtn.addEventListener('click', () => goTo(0));
+
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnFS').addEventListener('click', toggleFS);
+
+      function toggleFS() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox');
+        if (lb.classList.contains('open')) {
+          if (e.key === 'Escape') closeLB();
+          return;
+        }
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (['input', 'textarea', 'select'].includes(tag)) return;
+
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(currentIdx + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(currentIdx - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFS();
+        }
+      });
+
+      // ================= TIMELINE 30 DAYS =================
+      const timelineData = [
+        {
+          title: 'Giai đoạn 1 (Ngày 01 – 05): Khởi động, Khảo sát & Chốt thiết kế',
+          tasks: [
+            'Họp Kick-off giữa Ban dự án MISA và Giám đốc, Trưởng phòng KD, Kế toán Vindrink.',
+            'Khảo sát chi tiết cơ cấu đội ngũ >70 NVKD 2 miền Nam – Bắc, tuyến bán hàng, phân nhóm NPP/điểm bán và chính sách chiết khấu/khuyến mại.',
+            'Rà soát cấu trúc danh mục Hàng hóa, Khách hàng, Kho trên AMIS Kế toán hiện tại để thống nhất mã hóa đồng bộ.'
+          ],
+          deliverable: 'Biên bản khảo sát nghiệp vụ & Tài liệu thiết kế luồng AMIS CRM ↔ AMIS Kế toán được ký duyệt.'
+        },
+        {
+          title: 'Giai đoạn 2 (Ngày 06 – 12): Cấu hình hệ thống, Chuẩn hóa dữ liệu & Kết nối',
+          tasks: [
+            'Khởi tạo tài khoản 76 người dùng, phân quyền bảo mật dữ liệu theo vùng miền (Nam – Bắc), nhóm quản lý và từng NVKD.',
+            'Nhập khẩu & chuẩn hóa dữ liệu Khách hàng/NPP từ các file Excel, Google Trang tính; kích hoạt kết nối Sàn TMĐT & Website.',
+            'Thiết lập kết nối 2 chiều AMIS CRM ↔ AMIS Kế toán (tồn kho, đơn hàng, đề nghị xuất hóa đơn, công nợ) và cấu hình bộ báo cáo BLĐ.'
+          ],
+          deliverable: 'Hệ thống AMIS CRM đã sạch dữ liệu, thông luồng kế toán và sẵn sàng đào tạo thực hành.'
+        },
+        {
+          title: 'Giai đoạn 3 (Ngày 13 – 22): Đào tạo 2 miền Nam – Bắc & Chạy thử nghiệm (Pilot)',
+          tasks: [
+            'Đào tạo thực hành cầm tay chỉ việc theo từng nhóm vai trò: 70+ NVKD (Mobile App Check-in GPS, lên đơn), TPKD (duyệt đơn, giao KPI, xem tuyến), Kế toán (đối soát đồng bộ).',
+            'Chạy thử nghiệm song song (Pilot) trên thực tế đi thị trường 2 miền và kiểm tra độ khớp số liệu doanh số – công nợ giữa CRM và AMIS Kế toán.',
+            'Tinh chỉnh biểu mẫu báo giá, quy tắc phê duyệt chiết khấu và câu lệnh Trợ lý AI MISA AVA theo phản hồi thực tế.'
+          ],
+          deliverable: '100% NVKD thao tác thành thạo trên Mobile App; dữ liệu đơn hàng & công nợ khớp 100% với AMIS Kế toán.'
+        },
+        {
+          title: 'Giai đoạn 4 (Ngày 23 – 30): Vận hành chính thức (Go-Live) & Nghiệm thu',
+          tasks: [
+            'Chính thức dừng gửi đơn qua nhóm Zalo; 100% đơn hàng thị trường, NPP, Sàn và Web vận hành tập trung trên MISA AMIS CRM.',
+            'Bàn giao Dashboard điều hành real-time (doanh số theo NPP, vùng Nam/Bắc, loại hàng hóa, tiến độ KPI) cho Giám đốc & Trưởng phòng KD.',
+            'Nghiệm thu dự án và chuyển giao sang Trung tâm Hỗ trợ khách hàng MISA 24/7 đồng hành lâu dài.'
+          ],
+          deliverable: 'Biên bản nghiệm thu Go-Live toàn hệ thống 2 miền Nam – Bắc & Tài liệu hướng dẫn nội bộ Vindrink.'
+        }
+      ];
+
+      const tlDetail = document.getElementById('tlDetail');
+      const tlTabs = Array.from(document.querySelectorAll('.tl-tab'));
+
+      function renderTimeline(i) {
+        const d = timelineData[i];
+        tlTabs.forEach((t, idx) => {
+          t.classList.toggle('active', idx === i);
+          t.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+        });
+        tlDetail.innerHTML = `
+          <h3 style="margin:0 0 12px; font-size:1.12rem; color:var(--vd-blue-900);">${d.title}</h3>
+          <ul class="clean-list" style="margin-bottom:14px;">
+            ${d.tasks.map((t) => `<li>${t}</li>`).join('')}
+          </ul>
+          <div style="background:var(--emerald-100); color:#065F46; padding:12px 16px; border-radius:12px; font-size:0.9rem;">
+            <strong>Đầu ra bàn giao (Deliverable):</strong> ${d.deliverable}
+          </div>
+        `;
+      }
+      tlTabs.forEach((t, idx) => t.addEventListener('click', () => renderTimeline(idx)));
+      renderTimeline(0);
+
+      // ================= LIGHTBOX =================
+      const lbContent = {
+        lb1: {
+          title: 'Minh họa Giao diện AMIS CRM Mobile — Quản lý đi tuyến GPS (70+ NVKD)',
+          body: `
+            <p style="font-size:0.9rem; color:#475569; margin-top:0;">Giao diện thân thiện trên điện thoại iOS/Android giúp đội ngũ NVKD 2 miền Nam – Bắc thao tác dễ dàng ngay tại điểm bán:</p>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:14px; padding:16px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <strong>Tuyến Thứ 3 · Khu vực Hà Nội (Quận Hà Đông – Thanh Xuân)</strong>
+                <span class="mini-pill ok">Đã hoàn thành 8/10 điểm bán (80%)</span>
+              </div>
+              <table style="font-size:0.84rem; background:#FFF; border-radius:10px; overflow:hidden;">
+                <thead><tr><th>Điểm bán / NPP</th><th>Giờ Check-in</th><th>Khoảng cách GPS</th><th>Kết quả</th></tr></thead>
+                <tbody>
+                  <tr><td>NPP Thành Đạt (La Khê)</td><td>08:35 – 09:05</td><td>12m (Hợp lệ)</td><td><span class="mini-pill ok">Chốt đơn 28,5tr</span></td></tr>
+                  <tr><td>Đại lý Minh Hằng</td><td>09:20 – 09:42</td><td>8m (Hợp lệ)</td><td><span class="mini-pill ok">Chốt đơn 14,2tr</span></td></tr>
+                  <tr><td>Siêu thị Mini An Phát</td><td>10:05 – 10:25</td><td>15m (Hợp lệ)</td><td><span class="mini-pill blue">Chụp ảnh trưng bày</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.84rem; color:#64748B; margin-bottom:0;"><em>* Dữ liệu mẫu minh họa theo cơ cấu hàng hóa &amp; kênh phân phối Vindrink.</em></p>
+          `
+        },
+        lb2: {
+          title: 'Minh họa Dashboard Ban lãnh đạo — Doanh số theo NPP, Vùng & Nhóm hàng',
+          body: `
+            <p style="font-size:0.9rem; color:#475569; margin-top:0;">Giám đốc và Trưởng phòng Kinh doanh theo dõi tức thời hiệu quả kinh doanh 2 miền mà không cần chờ ghép file Excel:</p>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">
+              <div style="background:#EFF6FF; padding:12px; border-radius:12px;"><div style="font-size:0.75rem; color:#1E40AF;">Miền Bắc (38 NVKD)</div><strong style="font-size:1.15rem; color:#0B358C;">54% doanh số</strong></div>
+              <div style="background:#FFFBEB; padding:12px; border-radius:12px;"><div style="font-size:0.75rem; color:#92400E;">Miền Nam (32+ NVKD)</div><strong style="font-size:1.15rem; color:#B45309;">46% doanh số</strong></div>
+              <div style="background:#ECFDF5; padding:12px; border-radius:12px;"><div style="font-size:0.75rem; color:#065F46;">Tỷ lệ đạt KPI toàn hệ thống</div><strong style="font-size:1.15rem; color:#059669;">88,4% mục tiêu</strong></div>
+            </div>
+            <ul class="clean-list">
+              <li>Lọc nhanh theo <strong>Nhóm hàng</strong>: Kẹo Funday/Wolfoo, Nước uống Eastroc, Bánh gạo &amp; Snack Kam Yuens, Đồ chơi Blokees, Pin.</li>
+              <li>So sánh doanh số theo <strong>Kênh bán</strong>: NPP/Đại lý, Sàn TMĐT (Shopee/TikTok/Lazada) và Website vindrink.com.</li>
+            </ul>
+            <p style="font-size:0.84rem; color:#64748B; margin-bottom:0; margin-top:10px;"><em>* Dữ liệu mẫu minh họa giao diện báo cáo MISA AMIS CRM.</em></p>
+          `
+        },
+        lb3: {
+          title: 'Minh họa Liên thông 2 chiều AMIS CRM ↔ AMIS Kế toán',
+          body: `
+            <p style="font-size:0.9rem; color:#475569; margin-top:0;">Loại bỏ hoàn toàn thao tác gửi đơn qua nhóm Zalo và nhắn tin hỏi kế toán về công nợ, tồn kho:</p>
+            <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:14px; padding:16px; margin-bottom:12px;">
+              <strong>Luồng tự động 4 bước trong 1 chạm:</strong>
+              <ol style="margin:8px 0 0; padding-left:18px; font-size:0.88rem;">
+                <li>NVKD mở đơn hàng trên AMIS CRM → thấy ngay <strong>tồn kho thực tế</strong> từng kho Bắc/Nam và <strong>số dư công nợ</strong> của NPP từ AMIS Kế toán.</li>
+                <li>NVKD bấm <strong>"Đề nghị xuất hóa đơn / Ghi nhận đơn"</strong> → chứng từ tự động chảy sang AMIS Kế toán.</li>
+                <li>Kế toán kiểm duyệt và phát hành Hóa đơn điện tử ngay — <strong>không nhập lại dòng hàng nào</strong>.</li>
+                <li>Khi NPP thanh toán, AMIS Kế toán tự động trả trạng thái thu tiền &amp; công nợ mới nhất về AMIS CRM cho NVKD và BLĐ.</li>
+              </ol>
+            </div>
+            <p style="font-size:0.84rem; color:#64748B; margin-bottom:0;"><em>* Tính năng tích hợp chuẩn trong hệ sinh thái MISA AMIS (0 đồng phí kết nối).</em></p>
+          `
+        }
+      };
+
+      const lb = document.getElementById('lightbox');
+      const lbBody = document.getElementById('lbBody');
+      const lbClose = document.getElementById('lbClose');
+
+      function openLB(key) {
+        const item = lbContent[key];
+        if (!item) return;
+        lbBody.innerHTML = `<h3 id="lbTitle" style="margin:0 0 12px; font-size:1.15rem; color:var(--vd-blue-900); padding-right:36px;">${item.title}</h3>${item.body}`;
+        lb.classList.add('open');
+      }
+      function closeLB() {
+        lb.classList.remove('open');
+      }
+
+      document.querySelectorAll('.ui-card').forEach((card) => {
+        card.addEventListener('click', () => openLB(card.dataset.lb));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLB(card.dataset.lb);
+          }
+        });
+      });
+      lbClose.addEventListener('click', closeLB);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLB();
+      });
+
+      setActive(0);
+    })();
+  </script>
+</body>
+</html>
